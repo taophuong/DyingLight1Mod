@@ -7,6 +7,7 @@ import hashlib, os, shutil, subprocess, sys, time, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = r"H:\SteamLibrary\steamapps\common\Dying Light\DW\Data6.pak"
+BASE = LIVE
 BUILD = os.path.join(ROOT, "pak-mods", "build", "Data6.pak")
 SRC = os.path.join(ROOT, "Custom Dataa")
 BACKUP = os.path.join(ROOT, "backups", "game-files")
@@ -29,20 +30,20 @@ def build(targets):
         with open(os.path.join(SRC, t), "rb") as f:
             new[t] = f.read()
     tmp = BUILD + ".tmp"
-    with zipfile.ZipFile(LIVE) as zin, zipfile.ZipFile(tmp, "w") as zout:
-        missing = set(new) - set(zin.namelist())
-        if missing:
-            sys.exit(f"Khong co trong pak: {missing}")
+    with zipfile.ZipFile(BASE) as zin, zipfile.ZipFile(tmp, "w") as zout:
+        added = [t for t in new if t not in zin.namelist()]
         for it in zin.infolist():
             data = new.get(it.filename, zin.read(it.filename))
             zout.writestr(it, data, compress_type=it.compress_type)
-    with zipfile.ZipFile(LIVE) as a, zipfile.ZipFile(tmp) as b:
+        for t in added:
+            zout.writestr(t, new[t], compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(BASE) as a, zipfile.ZipFile(tmp) as b:
         assert b.testzip() is None
-        assert a.namelist() == b.namelist()
+        assert a.namelist() + added == b.namelist()
         changed = [n for n in a.namelist() if a.read(n) != b.read(n)]
         assert all(b.read(n) == d for n, d in new.items())
     os.replace(tmp, BUILD)
-    print("build:", BUILD, "| entry thay doi:", changed)
+    print("build:", BUILD, "| entry thay doi:", changed, "| entry them moi:", added)
 
 
 def deploy():
@@ -57,6 +58,10 @@ def deploy():
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a != "--deploy"]
+    # --base=<pak>: build tu mot ban pak khac (vd ban backup) thay vi ban dang cai
+    for a in [a for a in args if a.startswith("--base=")]:
+        BASE = a.split("=", 1)[1]
+        args.remove(a)
     if args:
         build([a.replace("\\", "/") for a in args])
     if "--deploy" in sys.argv:

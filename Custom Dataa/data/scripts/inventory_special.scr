@@ -676,7 +676,8 @@ Item("ZZZZZ_Melee_CEP", CategoryType_Melee)
         DamageDuration(0.0);
         ThrowImpulseLook(13.0);
         ThrowImpulseUp(2.0);
-        ExplosionFx("fireworks_explosion_sequence.fx");
+        ExplosionFx("fireworks_show_sequence.fx");
+        ExplosionSound("fireworks_explosion.wav");
         ExplodeDelay(0.7);
         ThrowEndSound("throwing.wav");
         StatsType(StatsType_Explosive);
@@ -707,7 +708,8 @@ Item("ZZZZZ_Melee_CEP", CategoryType_Melee)
         DamageDuration(0.0);
         ThrowImpulseLook(13.0);
         ThrowImpulseUp(2.0);
-        ExplosionFx("fireworks_explosion_sequence.fx");  
+        ExplosionFx("fireworks_show_sequence.fx");
+        ExplosionSound("fireworks_explosion.wav");  
 		TakeDamageThreshold(10000.0);		
         ExplodeDelay(1.4);
         ThrowEndSound("throwing.wav");
@@ -8906,15 +8908,14 @@ Item("ZZZZZ_Melee_CEP", CategoryType_Melee)
     {
         GameVersion(8);
         ItemType(ItemType_Bullet);
-        BulletVis(BulletVis_ArrowFire);
-		Elemental(Elemental_Explosive, 4);
         MaxAmmoCount(9999);       
         Mesh("ammo_gauge.msh");
         HudIcon("ammo_shotgun");
-		ExplosionFx("rpg_explosion_sequence.fx");
-		UniqueFxNameBase("Arrow");
         NoiseType("NONE");
-        MotionTrailFx("military_signal_flare_in_hand_sequence.fx");
+        BulletVis(BulletVis_ArrowFire);
+        Elemental(Elemental_Explosive, 4);
+        ExplosionFx("fireworks_show_sequence.fx");
+        UniqueFxNameBase("Arrow");
     }
     
     Item("ZZZZZ_Craftplan_DevCraft5", CategoryType_Collectable)

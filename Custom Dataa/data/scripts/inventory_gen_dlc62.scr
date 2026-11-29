@@ -251,6 +251,10 @@ sub main()
         DamageType(DamageType_Blast);
         SpawnThrowableOnHit("Throwable_Astronaut_Pistol_Effect");
         MaxAmmoCount(90);
+        BulletVis(BulletVis_ArrowFire);
+        Elemental(Elemental_Explosive, 4);
+        ExplosionFx("fireworks_show_sequence.fx");
+        UniqueFxNameBase("Arrow");
     }
 
     Item("Throwable_Astronaut_Pistol_Effect", CategoryType_Throwable)
