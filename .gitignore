@@ -1,0 +1,11 @@
+# Không đưa lên repo (to/không liên quan mod pak)
+cheat-engine-7.5/
+cheat-tables/
+backups/
+Data Original/
+pak-mods/build/
+tools/
+*.pak
+*.dmp
+*.bak
+Thumbs.db
