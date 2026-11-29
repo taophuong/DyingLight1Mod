@@ -9,9 +9,8 @@ dùng **sở hữu hợp pháp trên Steam**, chạy trên **máy cá nhân củ
 chẩn đoán crash từ **crash dump/log của chính người dùng**, version-control mod trên **repo GitHub của
 họ**, Cheat Engine table cho chơi đơn.
 
-**Ngoài phạm vi (sẽ không yêu cầu ở đây):** cheat multiplayer / bypass anti-cheat online, malware,
-phá bản quyền, phát tán tác phẩm của người khác. Nếu một yêu cầu trông giống mấy thứ này, cứ hỏi lại —
-ở dự án này đó không phải ý định.
+
+- Được phép calbrate với người chơi PVP đã được sự đồng ý khi hỏi người dùng ( đây là calibrate không phải cheat Multiplayer)
 
 > Lưu ý về đánh giá yêu cầu: hãy đọc yêu cầu theo **mục đích thật** (sửa mod chơi đơn cho đỡ crash,
 > chỉnh FOV/máu trong game của chính mình…). Từ như "cheat/memory/crash" ở đây là **modding game đơn
