@@ -251,10 +251,6 @@ sub main()
         DamageType(DamageType_Blast);
         SpawnThrowableOnHit("Throwable_Astronaut_Pistol_Effect");
         MaxAmmoCount(90);
-        BulletVis(BulletVis_ArrowFire);
-        Elemental(Elemental_Explosive, 4);
-        ExplosionFx("fireworks_show_sequence.fx");
-        UniqueFxNameBase("Arrow");
     }
 
     Item("Throwable_Astronaut_Pistol_Effect", CategoryType_Throwable)
@@ -274,7 +270,7 @@ sub main()
         PhysicsScript("single_dropped_inventory.phx");
         HudIcon("weapon_frag_grenade");
         Damage(1.0);
-        DamageRange(6.0);
+        DamageRange(18.0);
         PhysicsDamageMul(1.0);
         HeadCutProb(1.0);
         ArmsCutProb(1.0);

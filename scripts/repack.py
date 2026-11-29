@@ -62,6 +62,11 @@ if __name__ == "__main__":
     for a in [a for a in args if a.startswith("--base=")]:
         BASE = a.split("=", 1)[1]
         args.remove(a)
+    # Neu ban build moi hon ban dang cai (da build nhung chua deploy) thi build tiep
+    # tren no, de khong lam rot cac thay doi dang cho.
+    if BASE == LIVE and os.path.exists(BUILD) and os.path.getmtime(BUILD) > os.path.getmtime(LIVE) + 1:
+        BASE = BUILD
+        print("build tiep tren ban chua deploy:", BUILD)
     if args:
         build([a.replace("\\", "/") for a in args])
     if "--deploy" in sys.argv:

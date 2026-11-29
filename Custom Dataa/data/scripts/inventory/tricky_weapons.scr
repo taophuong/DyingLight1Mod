@@ -183,7 +183,7 @@ sub main()
     {
 	    Trick("Hold")
 		{		
-			BulletDescReplace("ZZZZ3_Bullet_ToyGun_Twins");
+			BulletDescReplace("Bullet_Shotgun_Incendiary_A");
 		}
     }
 
