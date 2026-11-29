@@ -8664,10 +8664,10 @@ sub main()
         SelfHealing(0.6);
         CoopHealing(0.6);
         UseTime(1.0);
-        Buff("Ghul")
+        Buff("MOD_Ghul")
         {
-            Hard("GhulHard");
-            Nightmare("GhulHard");
+            Hard("MOD_Ghul");
+            Nightmare("MOD_Ghul");
         }
         BuffOverideForBTZ("DoubleDamage");
         BuffOverideForBTZ("InfiniteStamina");

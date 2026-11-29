@@ -1,0 +1,6 @@
+sub main()
+{
+	Script("buffs.xml");
+	Script("mod_buffs.xml");
+	Script("btz_buffs.xml"); //custom made file, Rebuild Mod (GAAS-2021)
+}

@@ -1,0 +1,29 @@
+<!-- Buff rieng cua mod. Doi duration de chinh thoi gian (giay). -->
+<buff id="MOD_Ghul" duration="600" max_stacks="1">
+    <!-- MOD: gop cac hieu ung tot, 600 giay. Doi duration de chinh thoi gian. -->
+    <property name="FitnessTimeToRegenerate" value_add="-20.0"/>
+    <property name="FitnessRegenRate" value_add="100.0"/>
+    <property name="FitnessRegenerationFactor" value_add="100.0"/>
+    <property name="StaminaTimeToRegenerate" value_add="-20.0"/>
+    <property name="StaminaRegeneration" value_add="100.0"/>
+    <property name="StaminaRegenerationFactor" value_add="100.0"/>
+    <property name="StaminaUsageReduction" value_add="0.33"/>
+    <property name="MoveBackwardMaxSpeed" value_add="2.5"/>
+    <property name="MoveForwardMaxSpeed" value_add="2.5"/>
+    <property name="MoveStrafeMaxSpeed" value_add="2.5"/>
+    <property name="MoveSprintSpeed" value_add="2.5"/>
+    <property name="MeleeDamageReduction" value_add="0.95"/>
+    <property name="BulletDamageReduction" value_add="0.95"/>
+    <property name="BaseDamageMul" value_add="2.0"/>
+    <property name="NightDamageMul" value_add="0.25"/>
+    <property name="BuffCritChanceMul" value_add="1.0"/>
+    <property name="HealthRegenerationDelay" value_add="-20.0"/>
+    <property name="HealthRegenerationMaxLevel" value_add="-1000.0"/>
+    <property name="HealthRegenerationTimeToMax" value_add="3.0"/>
+    <OnGain>
+        <AddFitness value="4.0"/>
+        <AddStamina value="4.0"/>
+        <AddHealthPercent value="1.0"/>
+    </OnGain>
+    <hud_icon val="potion_timer_stamina_hp_2"/>
+</buff>
