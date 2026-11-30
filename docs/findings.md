@@ -25,7 +25,7 @@ Tổng hợp những gì đã khảo sát trực tiếp trên máy, để khỏi
 - → Cách live đúng: **Cheat Engine** (sửa bộ nhớ) hoặc **Developer Menu native** (nếu bật được — bản Enhanced mới hay bị vá).
 - **FOV:** DL1 Enhanced đã có **slider FOV trong Options** → thường khỏi cần tool.
 
-## Quy trình mod .pak (để dành cho loot/item — KHÔNG live)
+## Thử nghiệm Data3.pak trước đây
 1. `unzip` file gốc từ `Data0.pak` → sửa text trong `pak-mods/src/`.
 2. Đóng gói lại thành ZIP (nén normal) → đổi đuôi `.pak` → đặt tên `Data3.pak` → bỏ vào `H:\...\DW\`.
 3. **Luôn backup `Data3.pak` gốc** (rỗng) trước. Không bao giờ sửa trực tiếp `Data0/Data2.pak`.
@@ -52,5 +52,5 @@ Tổng hợp những gì đã khảo sát trực tiếp trên máy, để khỏi
    khác nhau). Nếu còn crash → đối chiếu `Data Original`, **chỉ thêm field thiếu**, giữ nguyên field đã mod.
 
 ## Công cụ kiểm tra dump (tái dùng)
-`scratchpad/parse_dump.py` đọc minidump (MDMP): lấy ExceptionCode + ExceptionAddress + map vào module.
-`scratchpad/repack_data6.py` đóng gói lại pak bằng Python `zipfile` (vì môi trường không có `zip`).
+`scripts/parse_dump.py` đọc minidump (MDMP): lấy ExceptionCode + ExceptionAddress + map vào module.
+[repack.py](../scripts/repack.py) kiểm tra và đóng gói Data6.pak bằng Python. Xem [các lệnh trong README](../README.md#kiểm-tra-và-đóng-gói-data6pak).
