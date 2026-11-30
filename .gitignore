@@ -9,3 +9,8 @@ tools/
 *.dmp
 *.bak
 Thumbs.db
+
+__pycache__/
+# Asset nguon cua ben thu ba
+Barrett M82A1 Royal Dragon \[Gun Sniper\]/
+cf_m82a1_royal_dragon_css/

@@ -1,0 +1,10 @@
+<MaterialData>
+    <TemplateData>
+        <template>glass_simple</template>
+        <msk_0_tex>&quot;barrett_scope_marks.dds&quot;</msk_0_tex>
+        <env_factor>0 0 0</env_factor>
+        <env_fresnel_min>-1.0</env_fresnel_min>
+        <env_fresnel_max>0.0</env_fresnel_max>
+        <env_fresnel_pow_on>false</env_fresnel_pow_on>
+    </TemplateData>
+</MaterialData>

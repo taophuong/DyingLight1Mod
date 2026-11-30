@@ -6,8 +6,33 @@ Workspace mod chơi đơn cho **Dying Light 1 Enhanced Edition** trên Steam. D�
 
 - **Ghul Potion** áp dụng bảy nhóm buff trong 600 giây. Các nhóm có cấu hình biểu tượng HUD riêng trong [mod_buffs.xml](<Custom Dataa/data/skills/mod_buffs.xml>).
 - **Nắm đấm và súng Astronaut** đã có các thay đổi về sát thương và hiệu ứng trúng đòn trong những commit gần nhất. Hai tệp **inventory_gen_dlc62.scr** ở hai đường dẫn trong pak có thông số riêng.
-- **Data6.pak** đang cài và bản build khớp với 50 tệp dữ liệu trong repo. Cú pháp XML/XUI và nội dung pak đã được kiểm tra trên máy. Các hiệu ứng gameplay cần kiểm tra trong game.
+- Súng **Barrett M82A1 Royal Dragon** dùng được trong chiến dịch The Following. Model, tiếng súng và icon đã được thử trong game. Khi đứng ngắm, tâm trong ống kính vẫn lắc nhẹ. Xem [mục Barrett](#súng-barrett-m82a1-royal-dragon).
+- Cú pháp XML/XUI của 56 tệp trong nguồn đã được kiểm tra. **inventory.scr** và **default_levels.xml** trong nguồn khác bản đang cài, nên xem lại hai tệp này trước khi dùng **--all**. Các hiệu ứng gameplay cần kiểm tra trong game.
 - Xem [ghi chú bàn giao](docs/HANDOFF.md) và [phân tích crash](docs/findings.md) để biết những thay đổi trước đó.
+
+## Súng Barrett M82A1 Royal Dragon
+
+Mua ở Quartermaster trong Tower. ID vật phẩm trong save là **3201**.
+
+Dữ liệu súng, shop, âm thanh, icon và chuyển động nằm trong **Custom Dataa/data** và đi vào **Data6.pak**. Ngoài ra cần bốn tệp mới trong **DW/Data** của game:
+
+| Tệp trong game | Nội dung | Bản build trong **pak-mods/build/barrett/campaign** |
+| --- | --- | --- |
+| `weapons_DLC17_pc.rpack` | Model và texture, nạp khi bật The Following | `barrett_PC.rpack` |
+| `common_textures_3_pc.rpack` | Icon HUD, nạp khi khởi động game | `common_textures_3_pc.rpack` |
+| `local_dx11.mp` | Vật liệu | `local_dx11.mp` |
+| `barrett_royal_dragon.csb` | Tiếng súng | `barrett_royal_dragon.csb` |
+
+Để gỡ, xoá bốn tệp trên và khôi phục **Data6.pak** từ bản sao lưu trước khi thêm súng. Save đã có súng có thể cần khôi phục theo.
+
+Mã dựng asset nằm ở [pak-mods/src/barrett](pak-mods/src/barrett/):
+
+- [prepare_model.py](pak-mods/src/barrett/prepare_model.py) chạy trong Blender, xuất model, texture và âm thanh.
+- [add_mesh_hooks.py](pak-mods/src/barrett/add_mesh_hooks.py) gắn lại điểm cầm và nòng sau khi Developer Tools nhập model.
+- [link_assets.py](pak-mods/src/barrett/link_assets.py) ghép model và texture đã biên dịch thành rpack. [build_icon.py](pak-mods/src/barrett/build_icon.py) tạo gói icon.
+- [build_prototype.py](pak-mods/src/barrett/build_prototype.py) tạo bản dữ liệu đầu tiên. Các chỉnh sửa sau đó chỉ nằm trong **Custom Dataa**.
+
+Repo không chứa model nguồn, âm thanh gốc của bên thứ ba và các tệp đã biên dịch. Chúng chỉ có trên máy này.
 
 ## Kiểm tra và đóng gói Data6.pak
 

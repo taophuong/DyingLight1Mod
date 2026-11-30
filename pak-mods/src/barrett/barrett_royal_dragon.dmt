@@ -1,0 +1,10 @@
+<MaterialData>
+    <TemplateData>
+        <template>standard</template>
+        <dif_0_tex>&quot;barrett_royal_dragon_d.dds&quot;</dif_0_tex>
+        <spc_0_tex>&quot;barrett_royal_dragon_d.dds&quot;</spc_0_tex>
+        <spc_2_factor>72</spc_2_factor>
+        <rgh_0_min>75</rgh_0_min>
+        <rgh_0_max>75</rgh_0_max>
+    </TemplateData>
+</MaterialData>
