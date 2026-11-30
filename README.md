@@ -6,13 +6,13 @@ Workspace mod chơi đơn cho **Dying Light 1 Enhanced Edition** trên Steam. D�
 
 - **Ghul Potion** áp dụng bảy nhóm buff trong 600 giây. Các nhóm có cấu hình biểu tượng HUD riêng trong [mod_buffs.xml](<Custom Dataa/data/skills/mod_buffs.xml>).
 - **Nắm đấm và súng Astronaut** đã có các thay đổi về sát thương và hiệu ứng trúng đòn trong những commit gần nhất. Hai tệp **inventory_gen_dlc62.scr** ở hai đường dẫn trong pak có thông số riêng.
-- Súng **Barrett M82A1 Royal Dragon** dùng được trong chiến dịch The Following. Model, tiếng súng và icon đã được thử trong game. Khi đứng ngắm, tâm trong ống kính vẫn lắc nhẹ. Xem [mục Barrett](#súng-barrett-m82a1-royal-dragon).
+- Súng **Barret M82A1 Royal Dragon** dùng được trong chiến dịch The Following. Model, tiếng súng và icon đã được thử trong game. Khi đứng ngắm, tâm trong ống kính vẫn lắc nhẹ. Xem [mục Barret](#súng-barret-m82a1-royal-dragon).
 - Cú pháp XML/XUI của 56 tệp trong nguồn đã được kiểm tra. **inventory.scr** và **default_levels.xml** trong nguồn khác bản đang cài, nên xem lại hai tệp này trước khi dùng **--all**. Các hiệu ứng gameplay cần kiểm tra trong game.
 - Xem [ghi chú bàn giao](docs/HANDOFF.md) và [phân tích crash](docs/findings.md) để biết những thay đổi trước đó.
 
-## Súng Barrett M82A1 Royal Dragon
+## Súng Barret M82A1 Royal Dragon
 
-Mua ở Quartermaster trong Tower. ID vật phẩm trong save là **3201**.
+Mua ở Quartermaster trong Tower. ID vật phẩm trong save là **3201**. Sát thương cơ bản mỗi viên là **2.000**, giảm còn 1.000 và 500 ở hai mốc xa hơn.
 
 Dữ liệu súng, shop, âm thanh, icon và chuyển động nằm trong **Custom Dataa/data** và đi vào **Data6.pak**. Ngoài ra cần bốn tệp mới trong **DW/Data** của game:
 
@@ -22,6 +22,8 @@ Dữ liệu súng, shop, âm thanh, icon và chuyển động nằm trong **Cust
 | `common_textures_3_pc.rpack` | Icon HUD, nạp khi khởi động game | `common_textures_3_pc.rpack` |
 | `local_dx11.mp` | Vật liệu | `local_dx11.mp` |
 | `barrett_royal_dragon.csb` | Tiếng súng | `barrett_royal_dragon.csb` |
+
+Bản phát hành độc lập dùng `DW/Data3.pak` cùng bốn tệp tài nguyên trên. ZIP và hướng dẫn Việt–Anh nằm trong thư mục build `pak-mods/build/barrett/Barret-M82A1-Royal-Dragon-Public` trên máy dựng.
 
 Để gỡ, xoá bốn tệp trên và khôi phục **Data6.pak** từ bản sao lưu trước khi thêm súng. Save đã có súng có thể cần khôi phục theo.
 

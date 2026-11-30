@@ -77,12 +77,16 @@ def weapon_definition(stock, *, native_mesh=False):
     definition, count = re.subn(rb"^        GameVersion\(11\);\n", b"", definition, flags=re.M)
     if count != 2:
         raise ValueError("Unexpected Marksman Rifle version requirements")
-    definition = definition.replace(b"    {\n", b'    {\n        Name("Barrett M82A1 Royal Dragon");\n', 1)
+    definition = definition.replace(b"    {\n", b'    {\n        Name("Barret M82A1 Royal Dragon");\n', 1)
     for original, replacement in {
         b"ShootMode(ShotMode_Automatic)": b"ShootMode(ShotMode_Single)",
         b"AmmoCount(30);": b"AmmoCount(10);\n        NotInheritBaseAmmoCount();",
         b"ShotTime(0.15)": b"ShotTime(0.60)",
         b"AimFov(2.5)": b"AimFov(4.0)",
+        b"FirePointDamage(0,137.0);": b"FirePointDamage(0,2000.0);",
+        b"FirePointDamage(1,137.0);": b"FirePointDamage(1,2000.0);",
+        b"FirePointDamage(2,68.5);": b"FirePointDamage(2,1000.0);",
+        b"FirePointDamage(3,34.25);": b"FirePointDamage(3,500.0);",
     }.items():
         if definition.count(original) != 1:
             raise ValueError(f"Unexpected source field: {original.decode()}")

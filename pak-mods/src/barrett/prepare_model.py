@@ -1,4 +1,4 @@
-"""Export the supplied Royal Dragon OBJ with a clear scope and its red-gold skin."""
+"""Export the supplied Royal Dragon OBJ with its lenses, reticle, and red-gold skin."""
 
 from math import cos, sin, tau
 from pathlib import Path
@@ -6,7 +6,6 @@ from struct import pack
 from tempfile import TemporaryDirectory
 
 import aud
-import bmesh
 import bpy
 from mathutils import Matrix, Vector
 import numpy as np
@@ -99,28 +98,6 @@ def export_scope_marks():
     texture.save()
     write_dds(OUTPUT / f"{SCOPE_MARKS}.dds", marks)
     return texture
-
-
-def open_scope(mesh):
-    # The lens surfaces are two triangle fans on the axial centers of the tube.
-    # Keep the surrounding annular faces and UVs.
-    geometry = bmesh.new()
-    try:
-        geometry.from_mesh(mesh)
-        for axial_center in (4.455, 44.766):
-            hubs = [
-                v for v in geometry.verts
-                if abs(v.co.x - axial_center) < 0.025
-                and abs(v.co.y) < 0.025
-                and abs(v.co.z - 18.08) < 0.025
-            ]
-            faces = {face for hub in hubs for face in hub.link_faces}
-            if len(faces) != 10:
-                raise ValueError(f"Expected a 10-triangle scope lens at X={axial_center}")
-            bmesh.ops.delete(geometry, geom=list(faces), context="FACES")
-        geometry.to_mesh(mesh)
-    finally:
-        geometry.free()
 
 
 def add_scope_reticle(gun):
@@ -254,7 +231,8 @@ def prepare_model():
     (gun,) = (obj for obj in bpy.context.scene.objects if obj.type == "MESH")
     if not gun.data.uv_layers or any(len(face.vertices) != 3 for face in gun.data.polygons):
         raise ValueError("Expected one triangulated weapon mesh with UVs")
-    open_scope(gun.data)
+    # Keep the original outward-facing lenses. In the aim pose the eye is
+    # inside the eyepiece and views the back of the front lens, which is culled.
 
     gun.name = gun.data.name = MODEL
     material = bpy.data.materials.new(MATERIAL)

@@ -3991,7 +3991,7 @@ sub main()
 
     Item("Firearm_Rifle_Barrett_RoyalDragon", CategoryType_Firearm)
     {
-        Name("Barrett M82A1 Royal Dragon");
+        Name("Barret M82A1 Royal Dragon");
         CategoryType(CategoryType_Firearm);
         Visibility(true);
         ItemType(ItemType_Rifle);
@@ -4061,16 +4061,16 @@ sub main()
         DamageHeadMult(8.0);
         DamageToPhysicsObjects(10.0);
         FirePointRange(0,600.0 *0.01);
-        FirePointDamage(0,137.0);
+        FirePointDamage(0,2000.0);
         FirePointForce(0,20.0);
         FirePointRange(1,1200.0 *0.01);
-        FirePointDamage(1,137.0);
+        FirePointDamage(1,2000.0);
         FirePointForce(1,20.0);
         FirePointRange(2,2500.0 *0.01);
-        FirePointDamage(2,68.5);
+        FirePointDamage(2,1000.0);
         FirePointForce(2,10.0);
         FirePointRange(3,10000.0 *0.01);
-        FirePointDamage(3,34.25);
+        FirePointDamage(3,500.0);
         FirePointForce(3,5.0);
         Color(Color_Blue);
         GenType(GenType_Firearm);
